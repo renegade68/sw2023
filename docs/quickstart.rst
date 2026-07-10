@@ -19,7 +19,7 @@ Fit a 2-component SW(2023) model and inspect the results:
    m = SW2023Model(X, Y, method='HMS', bandwidth_method='silverman')
    m.fit()
 
-   print(m)                          # SW2023Model(n=200, ..., mean_eff=0.xxxx)
+   print(m)
    print(m.efficiency_.mean())       # mean efficiency score
    print(m.sigma_eta_.mean())        # mean inefficiency std dev
 

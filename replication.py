@@ -196,100 +196,57 @@ if RUN_TABLES:
     print(f"  DGP   : Marsaglia (1972) sphere, sigma_eta=0.5")
     print(f"  Table 2 scalar (p,q): {TABLE2_PQ}")
     print(f"  Table 3 product (p,q): {TABLE3_PQ}")
-    print(f"  n     : 100, 200, 400" + (", 800 in fresh full check" if FULL else ""))
+    print("  n     : 100, 200, 400")
     print(f"  Fresh run n_sims: {N_SIMS}"
           + ("  [quick execution check]" if not FULL else "  [manuscript-scale validation]"))
     print("=" * W)
 
-    n_list = [100, 200, 400, 800] if FULL else [100, 200, 400]
+    n_list = [100, 200, 400]
 
     # ── Manuscript Table 2: Scalar LOO-CV ─────────────────────────────────────
     print("\n-- Fresh Monte Carlo check: scalar LOO-CV bandwidth --")
     np.random.seed(2023)
-    csv_scalar_ref = os.path.join(HERE, "mc_imse_results.csv")
     csv_scalar_run = os.path.join(
         HERE, "mc_imse_results_full.csv" if FULL else "mc_imse_results_quick.csv")
-    try:
-        df_t1 = run_imse_grid(
-            pq_list=TABLE2_PQ,
-            n_list=n_list,
-            rho_list=[0.0],
-            n_sims=N_SIMS,
-            bandwidth_method='loocv_scalar',
-            out_csv=csv_scalar_run,
-            verbose=False,
-        )
-        print()
-        print_imse_comparison(df_t1)
-        print(f"\n  → Fresh check saved: {csv_scalar_run}")
-        print_table1_manuscript_ratios(
-            df_t1,
-            "fresh full run" if FULL else "fresh quick run; stochastic check",
-        )
-    except Exception as e:
-        print(f"  [ERROR] Monte Carlo (scalar): {e}")
-
-    # ── Archived manuscript-scale values for comparison ──────────────────────
-    ref = None
-    if os.path.exists(csv_scalar_ref):
-        print("\n-- Archived Table 2 scalar values (n_sims=100; comparison copy) --")
-        ref = pd.read_csv(csv_scalar_ref)
-        print(ref.to_string(index=False))
-    else:
-        print(f"\n  [WARN] Archived manuscript-scale file not found: {csv_scalar_ref}")
-
-    csv_extra_ref = os.path.join(HERE, "mc_imse_extra.csv")
-    ext = None
-    if os.path.exists(csv_extra_ref):
-        print("\n-- Archived Table 2 extension values (n_sims=100; comparison copy) --")
-        ext = pd.read_csv(csv_extra_ref)
-        ext_rho0 = ext[(ext["rho"] == 0.0) & (ext["ref_paper"].notna())].copy()
-        ext_rho0["ratio"] = ext_rho0["imse_mean"] / ext_rho0["ref_paper"]
-        print(ext_rho0.to_string(index=False, float_format=lambda x: f"{x:.6g}"))
-    else:
-        print(f"\n  [WARN] Archived extension file not found: {csv_extra_ref}")
-
-    if ref is not None and ext is not None:
-        archived_t2 = pd.concat([
-            ref[ref[["p", "q"]].apply(tuple, axis=1).isin(TABLE2_PQ)],
-            ext[(ext[["p", "q"]].apply(tuple, axis=1).isin([(2, 3), (3, 3)]))
-                & (ext["rho"] == 0.0)
-                & (ext["ref_paper"].notna())],
-        ], ignore_index=True)
-        print_table1_manuscript_ratios(archived_t2, "archived n_sims=100 comparison copy")
+    if os.path.exists(csv_scalar_run):
+        os.remove(csv_scalar_run)
+    df_t1 = run_imse_grid(
+        pq_list=TABLE2_PQ,
+        n_list=n_list,
+        rho_list=[0.0],
+        n_sims=N_SIMS,
+        bandwidth_method='loocv_scalar',
+        out_csv=csv_scalar_run,
+        verbose=False,
+    )
+    print()
+    print_imse_comparison(df_t1)
+    print(f"\n  → Fresh check saved: {csv_scalar_run}")
+    print_table1_manuscript_ratios(
+        df_t1,
+        "fresh full run" if FULL else "fresh quick run; stochastic check",
+    )
 
     # ── Manuscript Table 3: Product LOO-CV ────────────────────────────────────
     print("\n-- Fresh Monte Carlo check: product LOO-CV bandwidth --")
     np.random.seed(2023)
-    csv_product_ref = os.path.join(HERE, "mc_imse_product.csv")
     csv_product_run = os.path.join(
         HERE, "mc_imse_product_full.csv" if FULL else "mc_imse_product_quick.csv")
-    try:
-        df_t2 = run_imse_grid(
-            pq_list=TABLE3_PQ,
-            n_list=n_list,
-            rho_list=[0.0],
-            n_sims=N_SIMS,
-            bandwidth_method='loocv',   # product kernel inside run_imse_grid
-            out_csv=csv_product_run,
-            verbose=False,
-        )
-        print()
-        print_imse_comparison(df_t2)
-        print(f"\n  → Fresh check saved: {csv_product_run}")
-    except Exception as e:
-        print(f"  [ERROR] Monte Carlo (product): {e}")
-
-    prd = None
-    if os.path.exists(csv_product_ref):
-        print("\n-- Archived Table 3 product values (n_sims=100; comparison copy) --")
-        prd = pd.read_csv(csv_product_ref)
-        print(prd.to_string(index=False))
-    else:
-        print(f"\n  [WARN] Archived comparison file not found: {csv_product_ref}")
-
-    if ref is not None and prd is not None:
-        print_table2_manuscript_ratios(ref, prd)
+    if os.path.exists(csv_product_run):
+        os.remove(csv_product_run)
+    df_t2 = run_imse_grid(
+        pq_list=TABLE3_PQ,
+        n_list=n_list,
+        rho_list=[0.0],
+        n_sims=N_SIMS,
+        bandwidth_method='loocv',   # product kernel inside run_imse_grid
+        out_csv=csv_product_run,
+        verbose=False,
+    )
+    print()
+    print_imse_comparison(df_t2)
+    print(f"\n  → Fresh check saved: {csv_product_run}")
+    print_table2_manuscript_ratios(df_t1, df_t2)
 
 
 # =============================================================================

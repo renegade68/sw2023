@@ -141,9 +141,9 @@ python replication.py --full --tables
 ```
 
 The replication script recomputes the manuscript Monte Carlo validation cells
-in full mode. Archived CSV files (`mc_imse_results.csv`,
-`mc_imse_extra.csv`, and `mc_imse_product.csv`) are included as comparison
-copies. The exercise is a focused validation against selected Simar & Wilson
+in full mode and deletes existing output CSVs before starting, preventing an
+earlier calculation from being silently reused. The exercise is a focused
+validation against selected Simar & Wilson
 (2023) Table F.1 entries; it is not a full replication of the complete Monte
 Carlo appendix or the original authors' unreleased computational code. For the
 selected scalar LOO-CV validation cells reported in the manuscript, IMSE ratios

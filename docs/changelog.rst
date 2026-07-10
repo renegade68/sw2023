@@ -21,7 +21,7 @@ Changelog
   self-contained replication archive, revised source tarball,
   ``requirements.txt`` installation workflow, Python 3.13 checks, manuscript
   figure generation, manuscript-scale full Monte Carlo table validation, and
-  archived Monte Carlo comparison copies.
+  fresh Monte Carlo output generation without archived result dependencies.
 
 0.3.1 (2025)
 ------------

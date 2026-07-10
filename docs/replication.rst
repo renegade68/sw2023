@@ -3,8 +3,7 @@ Replication
 
 All numerical results in Lee (2026) can be checked using this repository or
 the accompanying journal replication archive. The repository contains the
-replication script, notebook, requirements file, data, and archived Monte Carlo
-CSV files for comparison.
+replication script, notebook, requirements file, and input data.
 
 Setup
 -----
@@ -54,9 +53,8 @@ Reproducibility Notes
   test statistic ``T`` is deterministic and invariant to the seed.
 - The full table command recomputes the manuscript Monte Carlo validation
   cells with ``n_sims=100`` and writes ``*_full.csv`` files.
-- Archived Monte Carlo CSV files are provided as comparison copies:
-  ``mc_imse_results.csv`` and ``mc_imse_extra.csv`` (scalar LOO-CV), and
-  ``mc_imse_product.csv`` (product LOO-CV).
+- Existing Monte Carlo output CSV files are deleted before each run; the
+  submitted workflow cannot silently resume from earlier calculated output.
 - The default fresh Monte Carlo run is a shorter executable check with
   ``n_sims=20``. Its stochastic outputs are written to separate
   ``*_quick.csv`` files and are not expected to match the manuscript tables

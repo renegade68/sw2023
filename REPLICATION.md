@@ -13,9 +13,6 @@ Frontier Analysis in Python. *Journal of Statistical Software* (submitted).
 | `replication.ipynb` | Replication notebook (Jupyter, inline outputs) |
 | `REPLICATION.md` | This file |
 | `requirements.txt` | Python package dependencies |
-| `mc_imse_results.csv` | Archived scalar LOO-CV Monte Carlo results for comparison |
-| `mc_imse_extra.csv` | Archived scalar LOO-CV extension results for comparison |
-| `mc_imse_product.csv` | Archived product LOO-CV Monte Carlo results for comparison |
 | `norway_for_python.csv` | Norwegian agricultural panel data (Section 7) |
 | `viz_rotation_3d.py` | Source script for the direction-vector rotation figure |
 
@@ -117,8 +114,9 @@ and `fig_norway_comparison.*`).
 For ease of comparison with the manuscript, the table log prints compact
 ``Manuscript Table 2 ratio layout'' and ``Manuscript Table 3 ratio layout''
 blocks from the fresh run. In full mode these blocks are the manuscript-scale
-validation ratios relative to the published reference values. The archived CSV
-files are printed only as comparison copies.
+validation ratios relative to the published reference values. Existing output
+CSVs are deleted before each run so results cannot be silently resumed or read
+from an earlier calculation.
 
 ---
 
@@ -204,10 +202,11 @@ Running `python3 replication.py --figures` reproduces the manuscript figures:
 ## Tested Environment
 
 ```
-Python  : 3.10
-numpy   : 2.2.6
-scipy   : 1.15.3
+Python  : 3.9.6
+numpy   : 2.0.2
+scipy   : 1.13.1
 pandas  : 2.3.3
+matplotlib : 3.9.4
 sw2023  : 0.3.2
 ```
 

@@ -5,6 +5,7 @@ __pycache__/
 dist/
 build/
 .eggs/
+.venv/
 
 # Sphinx build
 docs/_build/
@@ -33,6 +34,10 @@ sw2023_submission_v032/
 bw_search_log.txt
 bw_search_results.csv
 norway_loocv_comparison.csv
+mc_imse_results_quick.csv
+mc_imse_results_full.csv
+mc_imse_product_quick.csv
+mc_imse_product_full.csv
 run_loocv_comparison.py
 make_figures.py
 diag_*.py
