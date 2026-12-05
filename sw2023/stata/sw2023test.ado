@@ -1,6 +1,6 @@
-*! sw2023test v0.2.0 — Wild bootstrap significance test
+*! sw2023test v0.2.0 — Legacy variance-ratio bootstrap
 *! H0: E(eps^3 | Z) = const  (homogeneous inefficiency)
-*! Reference: PSVKZ (2024, Econometric Reviews) Section 3.1
+*! Exploratory calculation; differs from Parmeter et al. (2024), section 3.1.
 *!
 *! Syntax:
 *!   sw2023test yvarlist, inputs(xvarlist)

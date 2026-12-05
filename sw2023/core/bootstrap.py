@@ -394,7 +394,11 @@ def test_r3_significance(X, Y, direction='mean', method='HMS',
     Null hypothesis H0: E(epsilon^3|Z) = const  (spatially uniform inefficiency).
     Alternative   H1: E(epsilon^3|Z) differs across Z (heterogeneous inefficiency).
 
-    PSVKZ(2024) Section 3.1 wild bootstrap (Rademacher perturbation):
+    Legacy exploratory routine. The variance ratio and bootstrap centered
+    at the unrestricted fit differ from Parmeter et al. (2024, section 3.1).
+    The returned p-values lack validation for the stated null.
+
+    Historical algorithm (Rademacher perturbation):
 
     1. Estimate r_hat_3(Z_i); compute residuals eta_i = eps_hat^3_i - r_hat_3(Z_i).
     2. Center: eta^c_i = eta_i - mean(eta).
@@ -429,7 +433,7 @@ def test_r3_significance(X, Y, direction='mean', method='HMS',
     from .model      import SW2023Model
 
     if verbose:
-        print("Inefficiency significance test (PSVKZ Wild Bootstrap)...")
+        print("Experimental variance-ratio bootstrap (unvalidated p-values)...")
 
     # ── Fit original model ──────────────────────────────────────────
     m0 = SW2023Model(X, Y, direction=direction, method=method,

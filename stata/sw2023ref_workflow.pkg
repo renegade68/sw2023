@@ -1,0 +1,12 @@
+v 3
+d SW2023 fixed-direction point estimation and marginal-product evaluation
+d Independent implementation and numerical demonstration, 5 December 2026.
+d Requires Stata 16.1 or later.
+F sw2023ref.ado
+F sw2023ref.mata
+F sw2023ref.sthlp
+F sw2023ref_eval.ado
+F sw2023ref_eval.sthlp
+F _sw2023ref_tools.ado
+F sw2023ref_tools.mata
+F sw2023ref_workflow_example.do

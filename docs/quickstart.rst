@@ -1,6 +1,13 @@
 Quick Start
 ===========
 
+.. warning::
+
+   This material documents the historical Python research implementation.
+   Individual scores, intervals and the panel extension are experimental.
+   The variance-ratio routine differs from Parmeter et al. (2024, section 3.1);
+   its p-values lack validation for the stated null.
+
 Cross-Sectional Model
 ---------------------
 
@@ -22,44 +29,6 @@ Fit a 2-component SW(2023) model and inspect the results:
    print(m)
    print(m.efficiency_.mean())       # mean efficiency score
    print(m.sigma_eta_.mean())        # mean inefficiency std dev
-
-Asymptotic Confidence Intervals
---------------------------------
-
-.. code-block:: python
-
-   ci = m.confint_asymptotic(alpha=0.05)
-   ci.summary()                      # formatted table
-   print(ci.se_phi)                  # (n,) standard errors for phi_hat
-
-Bootstrap Confidence Intervals
---------------------------------
-
-.. code-block:: python
-
-   # Via model method (recommended)
-   boot = m.bootstrap(B=199, seed=42)
-   boot.summary()
-
-   print(boot.eff_mean_ci)           # [lower, upper] for mean efficiency
-   print(boot.phi_hat_ci)            # (n, 2) frontier CI
-
-   # Or via the standalone function
-   from sw2023 import bootstrap_sw
-   boot = bootstrap_sw(X, Y, B=199, seed=42)
-
-Wild Bootstrap Significance Test
-----------------------------------
-
-Test whether inefficiency varies spatially (H0: uniform, H1: heterogeneous):
-
-.. code-block:: python
-
-   from sw2023 import test_r3_significance
-
-   res = test_r3_significance(X, Y, B=999, seed=42)
-   res.summary()
-   print(res.p_value)               # large p → H0 not rejected
 
 Diagnostic Plots
 ----------------

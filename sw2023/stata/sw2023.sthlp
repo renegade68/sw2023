@@ -4,6 +4,14 @@
 help for {hi:sw2023} and {hi:sw2023test}
 {hline}
 
+{title:Research status}
+
+{pstd}
+Historical research commands. The variance-ratio bootstrap differs from
+Parmeter et al. (2024), section 3.1. Its p-values and the individual
+efficiency intervals lack validation. For current fixed-direction point
+work, see {browse "https://github.com/renegade68/sw2023#stata-research-workflow":the repository README}.
+
 {title:Title}
 
 {phang}
@@ -11,8 +19,7 @@ help for {hi:sw2023} and {hi:sw2023test}
 (Simar & Wilson 2023)
 
 {phang}
-{bf:sw2023test} {hline 2} Wild bootstrap significance test for inefficiency
-heterogeneity (PSVKZ 2024)
+{bf:sw2023test} {hline 2} Exploratory variance-ratio bootstrap diagnostic
 
 
 {title:Syntax}
@@ -96,7 +103,7 @@ in the rotated coordinate system.
 {pstd}
 {cmd:sw2023test} tests the null hypothesis of {it:homogeneous} inefficiency
 (H0: E(eps^3 | Z) = constant) against heterogeneous inefficiency using
-the wild bootstrap method of Parmeter, Simar, Van Keilegom & Zelenyuk (2024).
+a historical wild bootstrap centered at an unrestricted fit.
 
 
 {title:Options for sw2023}
@@ -118,7 +125,7 @@ constructed from the data.
 deviation sigma_eta(Z).
 {cmd:hms} (default) uses the Hafner, Manner & Simar (2018) approach, which
 handles the "wrong skewness" case when r_hat_3(Z) > 0;
-{cmd:svkz} uses the Parmeter, Simar, Van Keilegom & Zelenyuk (2024) estimator, which
+{cmd:svkz} uses the SVKZ point recovery rule, which
 truncates sigma_eta at zero when r_hat_3(Z) > 0.
 
 {phang}

@@ -1,4 +1,10 @@
-# Replication Guide
+# Historical Python Reproduction Guide
+
+> These scripts reproduce earlier computations. The variance-ratio
+> bootstrap differs from Parmeter et al. (2024, section 3.1), and the
+> resulting p-values lack validation for the stated null. The
+> [Stata research workflow](README.md#stata-research-workflow) is
+> available separately for fixed-direction point estimates.
 
 **Paper:** Lee, C. (2026). sw2023: Nonparametric Multiple-Output Stochastic
 Frontier Analysis in Python. *Journal of Statistical Software* (submitted).

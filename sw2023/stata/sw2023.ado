@@ -1,7 +1,7 @@
 *! sw2023 v0.2.0 — Nonparametric Multiple-Output Stochastic Frontier Analysis
 *! Implements Simar & Wilson (2023, JBES) in Stata Mata
 *!
-*! Point estimation + SW pairs bootstrap CI + PSVKZ wild bootstrap test.
+*! Point estimation + SW pairs bootstrap CI + legacy variance-ratio bootstrap.
 *!
 *! Syntax — point estimation:
 *!   sw2023 yvarlist, inputs(xvarlist)
@@ -11,7 +11,7 @@
 *! With pairs bootstrap (Simar & Wilson 2023):
 *!   sw2023 yvarlist, inputs(xvarlist) bootstrap(#) [level(#)]
 *!
-*! Wild bootstrap significance test (PSVKZ 2024):
+*! Legacy variance-ratio bootstrap:
 *!   sw2023test yvarlist, inputs(xvarlist) [reps(#) level(#)]
 *!          [direction(mean|median) method(hms|svkz)
 *!           bandwidth(silverman) generate(prefix) nolog]
@@ -205,7 +205,7 @@ end
    Wild bootstrap significance test: sw2023test
    H0: E(eps^3 | Z) = const  (homogeneous inefficiency)
    H1: E(eps^3 | Z) != const (heterogeneous inefficiency)
-   Reference: PSVKZ (2024) Section 3.1
+   This variance ratio differs from Parmeter et al. (2024), section 3.1.
    ==================================================================== */
 
 program define sw2023test, rclass
@@ -520,7 +520,7 @@ real scalar _sw2023_one_boot_iter(
 
 
 /* ── wild bootstrap significance test ──────────────────────────── */
-/* PSVKZ (2024) Section 3.1                                         */
+/* Legacy variance ratio; differs from Parmeter et al. (2024).      */
 /* H0: E(eps^3 | Z) = const                                         */
 /* T = Var(r3_hat) / Var(eps^3)                                     */
 void _sw2023_wild_test(

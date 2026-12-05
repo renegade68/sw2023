@@ -1,6 +1,13 @@
 Methodology
 ===========
 
+.. warning::
+
+   This material documents the historical Python research implementation.
+   Individual scores, intervals and the panel extension are experimental.
+   The variance-ratio routine differs from Parmeter et al. (2024, section 3.1);
+   its p-values lack validation for the stated null.
+
 The SW(2023) Estimator
 -----------------------
 

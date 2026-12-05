@@ -1,9 +1,17 @@
 Replication
 ===========
 
-All numerical results in Lee (2026) can be checked using this repository or
-the accompanying journal replication archive. The repository contains the
+The scripts reproduce calculations from the historical Python experiments.
+Statistical validity and exact reproduction of Simar and Wilson (2023)
+require separate evidence. The repository contains the
 replication script, notebook, requirements file, and input data.
+
+.. warning::
+
+   This material documents the historical Python research implementation.
+   Individual scores, intervals and the panel extension are experimental.
+   The variance-ratio routine differs from Parmeter et al. (2024, section 3.1);
+   its p-values lack validation for the stated null.
 
 Setup
 -----
